@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Lampe de Poche</string>
+    <string name="app_name">Micro Lampe de Poche</string>
     <string name="privacy_policy">Politique de Confidentialité</string>
     <string name="settings_shutdown_timeout">Délai d\'arrêt</string>
     <string name="settings_shutdown_timeout_bottom_sheet_title">Délai d\'arrêt de la lampe de poche</string>

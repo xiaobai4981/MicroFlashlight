@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Фонарик</string>
+    <string name="app_name">МикроФонарик</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="settings_shutdown_timeout">Таймаут отключения</string>
     <string name="settings_shutdown_timeout_bottom_sheet_title">Таймаут отключения фонарика</string>

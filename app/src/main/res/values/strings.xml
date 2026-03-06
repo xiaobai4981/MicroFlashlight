@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Flashlight</string>
+    <string name="app_name">MicroFlashlight</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="settings_shutdown_timeout">Shutdown timeout</string>
     <string name="settings_shutdown_timeout_bottom_sheet_title">Flashlight shutdown timeout</string>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Lanterna</string>
+    <string name="app_name">Mini Lanterna</string>
     <string name="privacy_policy">Política de Privacidade</string>
     <string name="settings_shutdown_timeout">Tempo limite de desligamento</string>
     <string name="settings_shutdown_timeout_bottom_sheet_title">Tempo limite de desligamento da lanterna</string>
