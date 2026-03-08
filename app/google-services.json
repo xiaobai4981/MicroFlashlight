@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "51598127982",
+    "project_id": "leyou-micro-flashlight",
+    "storage_bucket": "leyou-micro-flashlight.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:51598127982:android:907431635828756825c77f",
+        "android_client_info": {
+          "package_name": "com.leyou.microflashlightt"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9f02XpjNDqZ_WxM5zGQsEB10YV19WtPQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
