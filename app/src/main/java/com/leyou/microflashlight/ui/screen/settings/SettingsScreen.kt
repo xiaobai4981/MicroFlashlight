@@ -1,5 +1,8 @@
 package com.leyou.microflashlight.ui.screen.settings
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -29,18 +32,40 @@ import de.palm.composestateevents.EventEffect
 import de.palm.composestateevents.StateEventWithContentTriggered
 import kotlinx.coroutines.launch
 import com.leyou.microflashlight.R
+import com.leyou.microflashlight.ads.AdManager
 
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel) {
 
     val screenState: SettingsScreenState by viewModel.screenState.collectAsState()
+    val context = LocalContext.current
+    val activity = context.findActivity()
 
     SettingsScreenContent(
         screenState = screenState,
-        onItemClicked = { item -> viewModel.onSettingItemClicked(item) },
+        onItemClicked = { item ->
+            when (item) {
+                SettingItemId.THEME -> {
+                    if (activity != null) {
+                        AdManager.maybeShowAd(activity) {
+                            viewModel.onSettingItemClicked(item)
+                        }
+                    } else {
+                        viewModel.onSettingItemClicked(item)
+                    }
+                }
+
+                SettingItemId.TIMEOUT -> {
+                    viewModel.onSettingItemClicked(item)
+                }
+
+                else -> {
+                    viewModel.onSettingItemClicked(item)
+                }
+            }
+        },
     )
 
-    val context = LocalContext.current
     (screenState.timeoutBottomSheetEvent as? StateEventWithContentTriggered<SingleChoiceSheetState<Long>>)?.let { event ->
         SettingsScreenSingleChoiceSheet(
             title = stringResource(R.string.settings_shutdown_timeout_bottom_sheet_title),
@@ -48,15 +73,25 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             selectedValue = event.content.selectedValue,
             allValues = event.content.allValues,
             commonTextForEachValue = stringResource(R.string.settings_shutdown_timeout_in_minutes),
-            onValueSelected = { viewModel.onTimeoutValueSelected(it) }
+            onValueSelected = { value ->
+                if (activity != null) {
+                    AdManager.maybeShowAd(activity) {
+                        viewModel.onTimeoutValueSelected(value)
+                    }
+                } else {
+                    viewModel.onTimeoutValueSelected(value)
+                }
+            }
         )
     }
+
     EventEffect(
         event = screenState.viewIntentEvent,
         onConsumed = viewModel::onConsumedViewIntentEvent,
     ) {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(it)))
     }
+
     EventEffect(
         event = screenState.longToastEvent,
         onConsumed = viewModel::onConsumedToastEvent,
@@ -152,6 +187,7 @@ private fun <T> SettingsScreenSingleChoiceSheet(
 ) {
     val sheetState = rememberModalBottomSheetState()
     val coroutineScope = rememberCoroutineScope()
+
     ModalBottomSheet(
         onDismissRequest = { onDismiss.invoke() },
         sheetState = sheetState,
@@ -163,6 +199,7 @@ private fun <T> SettingsScreenSingleChoiceSheet(
                 .fillMaxWidth()
                 .padding(16.dp)
         )
+
         Column(modifier = Modifier.padding(bottom = 32.dp)) {
             allValues.forEach { value ->
                 val textColor = if (selectedValue == value) {
@@ -170,16 +207,19 @@ private fun <T> SettingsScreenSingleChoiceSheet(
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 }
+
                 Text(
                     text = commonTextForEachValue.format(value),
                     style = MaterialTheme.typography.bodyLarge,
                     color = textColor,
                     modifier = Modifier
                         .clickable {
-                            onValueSelected.invoke(value)
-                            coroutineScope.launch { sheetState.hide() }.invokeOnCompletion {
+                            coroutineScope.launch {
+                                sheetState.hide()
+                            }.invokeOnCompletion {
                                 if (!sheetState.isVisible) {
                                     onDismiss.invoke()
+                                    onValueSelected.invoke(value)
                                 }
                             }
                         }
@@ -198,4 +238,10 @@ fun SettingsScreenPreview() {
         screenState = SettingsScreenState(),
         onItemClicked = {},
     )
+}
+
+fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
