@@ -1,0 +1,143 @@
+{
+  "project_info": {
+    "project_number": "1071306819629",
+    "project_id": "lyhd-7e893",
+    "storage_bucket": "lyhd-7e893.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071306819629:android:c9ef669dcaab00ac2dd0a4",
+        "android_client_info": {
+          "package_name": "com.huawo.minisimpleclock"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-Rr5k6-EaBcBLwOE3IxovSWm3571peYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071306819629:android:65d897f0ad512ab12dd0a4",
+        "android_client_info": {
+          "package_name": "com.leyou.microbazarnote"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-Rr5k6-EaBcBLwOE3IxovSWm3571peYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071306819629:android:f18e9ae84b0197e82dd0a4",
+        "android_client_info": {
+          "package_name": "com.leyou.microcuteflashlight"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-Rr5k6-EaBcBLwOE3IxovSWm3571peYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071306819629:android:9f2b72c4c216dee72dd0a4",
+        "android_client_info": {
+          "package_name": "com.leyou.microfdtracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-Rr5k6-EaBcBLwOE3IxovSWm3571peYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071306819629:android:8a7402e4f65ddd5d2dd0a4",
+        "android_client_info": {
+          "package_name": "com.leyou.microflashlightt"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-Rr5k6-EaBcBLwOE3IxovSWm3571peYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071306819629:android:a514c739b1c0090e2dd0a4",
+        "android_client_info": {
+          "package_name": "com.leyou.microimagetranslator"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-Rr5k6-EaBcBLwOE3IxovSWm3571peYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071306819629:android:04923cf0964843092dd0a4",
+        "android_client_info": {
+          "package_name": "com.leyou.microlocalledger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-Rr5k6-EaBcBLwOE3IxovSWm3571peYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

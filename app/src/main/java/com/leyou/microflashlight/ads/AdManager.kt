@@ -9,12 +9,17 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.OnPaidEventListener
 import com.google.android.gms.ads.OnUserEarnedRewardListener
 import com.google.android.gms.ads.initialization.AdapterStatus
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.google.firebase.Firebase
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.analytics.analytics
+import com.google.firebase.analytics.logEvent
 
 object AdManager {
     private const val TAG = "AdMobManager"
@@ -22,20 +27,25 @@ object AdManager {
     private var appContext: Context? = null
     private var initialized = false
 
+    private var enabled = false
+
     private var interstitialAd: InterstitialAd? = null
     private var rewardedAd: RewardedAd? = null
-
+    private lateinit var firebaseAnalytics: FirebaseAnalytics
     /** 在 Application.onCreate() 或首个 Activity.onCreate() 调用一次 */
     fun init(context: Context) {
         if (initialized) return
         appContext = context.applicationContext
+        firebaseAnalytics = Firebase.analytics
 
         Thread {
             MobileAds.initialize(appContext!!) { status ->
                 for ((_, adapterStatus) in status.adapterStatusMap) {
                     if (adapterStatus.initializationState == AdapterStatus.State.READY) {
+                        Log.d(TAG, "Init Ad")
                         loadInterstitialAd()
                         loadRewardedAd()
+                        Log.d(TAG, "Init Over")
                     }
                 }
                 initialized = true
@@ -44,6 +54,14 @@ object AdManager {
     }
 
     // ================== 插屏 ==================
+
+    fun setEnabled(value: Boolean) {
+        enabled = value
+    }
+
+    fun isEnabled(): Boolean {
+        return enabled
+    }
 
     fun loadInterstitialAd() {
         val context = appContext ?: return
@@ -55,12 +73,25 @@ object AdManager {
             object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(ad: InterstitialAd) {
                     interstitialAd = ad
+                    interstitialAd?.onPaidEventListener = OnPaidEventListener { adValue ->
+                        val value = adValue.valueMicros / 1_000_000.0
+                        val currency = adValue.currencyCode
+                        firebaseAnalytics.logEvent((FirebaseAnalytics.Event.AD_IMPRESSION)) {
+                            param(FirebaseAnalytics.Param.AD_PLATFORM, "AdMob")
+                            param(FirebaseAnalytics.Param.AD_SOURCE, "Google")
+                            param(FirebaseAnalytics.Param.AD_FORMAT, "interstitial")
+                            param(FirebaseAnalytics.Param.AD_UNIT_NAME, "interstitialAd")
+                            param(FirebaseAnalytics.Param.CURRENCY, currency)
+                            param(FirebaseAnalytics.Param.VALUE, value)
+                        }
+                    }
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     Log.d(TAG, "Interstitial load fail: ${error.message}")
                     interstitialAd = null
                 }
+
             }
         )
     }
@@ -115,6 +146,18 @@ object AdManager {
             object : RewardedAdLoadCallback() {
                 override fun onAdLoaded(ad: RewardedAd) {
                     rewardedAd = ad
+                    rewardedAd?.onPaidEventListener = OnPaidEventListener { adValue ->
+                        val value = adValue.valueMicros / 1_000_000.0
+                        val currency = adValue.currencyCode
+                        firebaseAnalytics.logEvent((FirebaseAnalytics.Event.AD_IMPRESSION)) {
+                            param(FirebaseAnalytics.Param.AD_PLATFORM, "AdMob")
+                            param(FirebaseAnalytics.Param.AD_SOURCE, "Google")
+                            param(FirebaseAnalytics.Param.AD_FORMAT, "rewarded")
+                            param(FirebaseAnalytics.Param.AD_UNIT_NAME, "rewardedAd")
+                            param(FirebaseAnalytics.Param.CURRENCY, currency)
+                            param(FirebaseAnalytics.Param.VALUE, value)
+                        }
+                    }
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
@@ -184,6 +227,13 @@ object AdManager {
         activity: Activity,
         afterAdClosed: (() -> Unit)? = null
     ) {
+        Log.d(TAG, "enabled ${enabled}")
+        if (!enabled) {
+            activity.runOnUiThread {
+                afterAdClosed?.invoke()
+            }
+            return
+        }
         if (Math.random() < 0.3) {
             val pickRewarded = Math.random() < 0.4
             if (pickRewarded) {
